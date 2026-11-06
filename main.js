@@ -18,6 +18,24 @@
   burger.addEventListener('click', () => menu.classList.toggle('open'));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 
+  // "Text us" opens the CurrentClient texting widget (script tag at the foot
+  // of each page). The widget has no public open() call, so we press its own
+  // floating launcher, which lives in an open shadow root on #cc-widget-root.
+  // It loads async, so if someone clicks before it's ready we wait briefly.
+  const ccLauncher = () => {
+    const root = document.getElementById('cc-widget-root');
+    return root && root.shadowRoot && root.shadowRoot.querySelector('.cc-widget-button');
+  };
+  const openTextWidget = (tries = 0) => {
+    const btn = ccLauncher();
+    if (btn) { if (!btn.classList.contains('cc-widget-button-open')) btn.click(); return; }
+    if (tries < 40) setTimeout(() => openTextWidget(tries + 1), 100);
+  };
+  document.querySelectorAll('[data-text-us]').forEach(b => b.addEventListener('click', () => {
+    menu.classList.remove('open');
+    openTextWidget();
+  }));
+
   // Biographies are reproduced from the advisor profiles on wincapfinancial.com.
   //
   // linkedin / booking: paste each person's URL here. booking is whatever
