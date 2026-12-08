@@ -37,6 +37,11 @@
   .btn-primary:hover{background:var(--blue-deep)}
   .btn-white{background:#fff;color:var(--ink)}
   .btn-white:hover{background:var(--paper)}
+  /* Text us: outline twin of the primary CTA; opens the CurrentClient texting widget */
+  .btn-text{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .btn-text:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  header.scrolled .btn-text{color:var(--ink);border-color:var(--line)}
+  header.scrolled .btn-text:hover{border-color:var(--blue);color:var(--blue);background:transparent}
   .btn .arrow{transition:transform .25s var(--ease)}
   .btn:hover .arrow{transform:translateX(3px)}
 
@@ -55,7 +60,7 @@
   .nav-links a{font-size:14.5px;font-weight:500;color:var(--text-light);transition:color .25s}
   .nav-links a:hover{color:var(--blue)}
   header.scrolled .nav-links a{color:var(--text-body)}
-  .nav-cta{display:flex;align-items:center;gap:16px}
+  .nav-cta{display:flex;align-items:center;gap:12px}
   .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
   .burger span{width:24px;height:2px;background:#fff;transition:.3s}
   header.scrolled .burger span{background:var(--ink)}
@@ -65,6 +70,8 @@
   .mobile-menu.open{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}
   .mobile-menu a{font-family:var(--serif);font-weight:500;font-size:28px;color:#fff;padding:12px}
   .mobile-menu .btn{margin-top:18px}
+  .mobile-menu .btn-text{font-family:var(--serif);font-weight:500;font-size:28px;padding:12px;margin-top:18px}
+  .mobile-menu .btn-text + .btn{margin-top:10px}
 
   /* Hero: the harbour skyline photo with the brand mark centred on it.
      ::before keeps the nav readable at the top and settles the base of the
@@ -432,6 +439,7 @@
     .hero-mark{padding:0 22px}
     .hero-tag{margin-top:18px;font-size:10.5px;letter-spacing:.14em}
     .brand,.lg{height:52px}
+    .nav-cta .btn-text{display:none}
     .legal-head{padding:118px 0 40px}
     .legal-body{padding:48px 0 72px}
     .doc-grid{grid-template-columns:1fr}
